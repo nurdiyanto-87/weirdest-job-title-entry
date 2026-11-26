@@ -9,10 +9,18 @@ import os
 TITLE = "Official Rain Smeller for Outdoor Wedding Planners"
 
 
+def _validate(title: str) -> str:
+    """Validate the entry title: non-empty str of 1-60 characters."""
+    if not isinstance(title, str) or not title or len(title) > 60:
+        raise ValueError("title must be a non-empty str of 1-60 characters")
+    return title
+
+
 def main() -> None:
+    title = _validate(TITLE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(TITLE)
+        f.write(title)
 
 
 if __name__ == "__main__":
